@@ -1,41 +1,37 @@
-# APEX ROOFING — Architectural Roofing Engineering
+# APEX ROOFING — 6-Act Cinematic 3D Experience
 
-An Awwwards-level animated 3D luxury architectural roofing web experience built with **Vite**, **React**, **Tailwind CSS v4**, **Three.js** (`@react-three/fiber`, `@react-three/drei`), **GSAP ScrollTrigger**, and **Lenis**.
+A persistent, scroll-driven full-screen WebGL cinema experience built with **Vite**, **React**, **Tailwind CSS v4**, **Three.js** (`@react-three/fiber`, `@react-three/drei`, `@react-three/postprocessing`), **Custom GLSL Shaders**, **GSAP ScrollTrigger**, **Lenis**, and a zero-asset **Web Audio API** procedural sound engine.
 
-All 3D roof structures, interlocking slate courses, standing-seam titanium-zinc panels, curved terracotta barrel tiles, trusses, and PBR maps (albedo, bump, roughness) are generated **100% procedurally in Three.js** with zero external 3D model URLs or CDN HDRIs.
+## Architecture
 
-## Interactive Features
+- **Single Persistent `<Canvas>`** (`position: fixed; inset: 0; z-index: 0`) with `Bloom`, `Vignette`, and `Noise` postprocessing.
+- **Continuous 6-Act Catmull-Rom Camera Rail** driven by `Lenis` + `GSAP ScrollTrigger` (`scrub: 1.2`) over a `650vh` `touch-action: pan-y` scroll rail.
+- **Procedural 3D & Shaders Only** — zero external 3D models, HDRIs, or audio files.
 
-1. **Hero Section (`THE APEX OF ROOFING ENGINEERING`)**
-   - Full-viewport floating 5-layer architectural roof assembly with studio rim lighting and pointer/gyro parallax.
-   - Staggered kinetic `Syne` headline reveal.
-   - **Explode Layers** toggle cleanly separating outer shell, counter-battens, vapor-open membrane, PIR thermal core, and structural glulam truss deck with amber datum guides.
-2. **The Craftsmanship**
-   - Desktop pinned GSAP `ScrollTrigger` showcase for four signature roofing systems (`Architectural Slate`, `Standing-Seam Titanium Zinc`, `Solar-Integrated Glass Tile`, `Impact-Rated Composite Shingle`).
-   - **Zero-G Disassemble** toggle detaching material cards into a spring-physics floating field reacting to cursor/touch repulsion.
-3. **Interactive 3D Roof Visualizer**
-   - Real-time WebGL gable pavilion configurator with damped `OrbitControls` (and explicit touch-safe scroll lock toggle on mobile).
-   - Material swapper (`Slate`, `Standing-Seam`, `Terracotta`, `Obsidian`) with staggered weighted drop-in transitions.
-   - Live roof pitch angle slider (`15°–55°`), three lighting presets (`Golden Hour`, `Overcast Storm`, `Night Architectural`), and animated engineering telemetry.
-4. **Extreme Weather Lab**
-   - Cutaway roof cross-section chamber with 4 real-time particle stress simulations: **Category-5 Wind Tunnel**, **Monsoon Deluge**, **Class-4 Hail Impact**, and **Thermal Solar Deflection** — automatically scaled for mobile framerates.
-5. **Global Commissions & Testimonials**
-   - Editorial bento/masonry gallery of 6 architectural case studies with 3D perspective tilt cards, specular hover glare, and an expandable case-study modal.
-6. **Magnetic-Grid Consultation Form & Footer**
-   - Floating consultation inputs that lock magnetically into a crisp architectural grid on focus, with inline validation and dossier confirmation state.
+## The 6 Acts
 
-## Running Locally
+1. **Act 01 — The Descent (`0–16%`)**: Storm cloud atmospheric entry with amber lightning flashes and kinetic split typography (`BEYOND SHELTER / APEX ENGINEERING`).
+2. **Act 02 — Laser X-Ray Explosion (`16–34%`)**: 180° orbit with custom GLSL amber laser-scan plane exploding the monolith into 5 suspended engineering layers.
+3. **Act 03 — Liquid Material Forge (`34–52%`)**: Custom GLSL radial ripple wave shader morphing between **Obsidian Slate**, **Molten Copper**, **Brushed Titanium**, and **Solar Glass**.
+4. **Act 04 — 3D Storm Arena (`52–70%`)**: Instanced rain streaks, glowing aerodynamic wind ribbons, bouncing Class-4 hailstones, and reflected solar IR rays with toggleable modes.
+5. **Act 05 — Zero-G Architectural Orbit (`70–88%`)**: 4 miniature procedural 3D roof sculptures orbiting on a helical spiral; clicking zooms in and opens the glassmorphic case-study HUD drawer.
+6. **Act 06 — Reassembly & Horizon Finale (`88–100%`)**: Magnetic reassembly under golden-hour rim lighting paired with a floating magnetic-lock consultation dock.
+
+## Procedural Web Audio SFX (`useSoundEngine`)
+
+Synthesized purely via the native `AudioContext` (unlocked cleanly via **`ENTER EXPERIENCE`** and controlled by the top-right **`SFX: ON / OFF`** toggle):
+- Scroll velocity filtered air whoosh
+- Act 2 laser scan low-frequency hum
+- Act 3 metallic/slate click & harmonic chime per material
+- Act 4 storm arena wind/rain ambience (active only inside Act 4)
+- Act 6 magnetic reassembly & form-lock thuds
+
+## Local Development
 
 ```bash
 npm install
 npm run dev
-```
-
-Build for production:
-
-```bash
 npm run build
-npm run preview
 ```
 
 ## License
