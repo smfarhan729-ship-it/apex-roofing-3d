@@ -4,6 +4,7 @@ import { ContactShadows, Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
 import { getProceduralPBR } from '../textures/proceduralMaps';
 import { createRidgeCapGeometry, createStandingSeamRibGeometry } from '../geometry/roofBuilders';
+import { useInViewport } from '../../hooks/useInViewport';
 import type { ParallaxRef } from '../../hooks/usePointerParallax';
 
 interface HeroRoofSceneProps {
@@ -167,7 +168,7 @@ function RoofAssembly({
           {/* Backing flashing */}
           <mesh receiveShadow castShadow position={[0, 0, 0]}>
             <boxGeometry args={[SLAB_W, 0.025, SLOPE_LEN]} />
-            <meshStandardMaterial color="#14161B" roughness={0.65} metalness={0.5} />
+            <meshStandardMaterial color="#1E232B" roughness={0.6} metalness={0.5} />
           </mesh>
           {slateTiles.map((tile, i) => (
             <mesh
@@ -181,18 +182,18 @@ function RoofAssembly({
               <meshStandardMaterial
                 map={textures.slate.map}
                 bumpMap={textures.slate.bumpMap}
-                bumpScale={0.018}
+                bumpScale={0.02}
                 roughnessMap={textures.slate.roughnessMap}
-                roughness={0.78}
-                metalness={0.18}
-                color={i % 3 === 0 ? '#2D323C' : i % 2 === 0 ? '#252931' : '#353B46'}
+                roughness={0.62}
+                metalness={0.28}
+                color={i % 3 === 0 ? '#4B5565' : i % 2 === 0 ? '#3E4756' : '#586477'}
               />
             </mesh>
           ))}
           {/* Anodized amber micro trim along eave drip edge */}
           <mesh position={[0, 0.008, SLOPE_LEN / 2 + 0.012]}>
-            <boxGeometry args={[SLAB_W + 0.06, 0.042, 0.022]} />
-            <meshStandardMaterial color="#F59E0B" metalness={0.75} roughness={0.3} emissive="#F59E0B" emissiveIntensity={0.18} />
+            <boxGeometry args={[SLAB_W + 0.06, 0.044, 0.024]} />
+            <meshStandardMaterial color="#F59E0B" metalness={0.75} roughness={0.25} emissive="#F59E0B" emissiveIntensity={0.32} />
           </mesh>
         </group>
 
@@ -203,16 +204,16 @@ function RoofAssembly({
             <meshStandardMaterial
               map={textures.zinc.map}
               bumpMap={textures.zinc.bumpMap}
-              bumpScale={0.012}
+              bumpScale={0.014}
               roughnessMap={textures.zinc.roughnessMap}
-              roughness={0.32}
-              metalness={0.88}
-              color="#555E6B"
+              roughness={0.28}
+              metalness={0.9}
+              color="#7A8698"
             />
           </mesh>
           {ribXPositions.map((x, idx) => (
             <mesh key={idx} geometry={ribGeo} castShadow receiveShadow position={[x, 0.044, 0]}>
-              <meshStandardMaterial color="#687382" metalness={0.92} roughness={0.26} />
+              <meshStandardMaterial color="#94A3B8" metalness={0.92} roughness={0.22} />
             </mesh>
           ))}
         </group>
@@ -224,7 +225,7 @@ function RoofAssembly({
           receiveShadow
           position={[0, Math.sin(PITCH) * SLOPE_LEN - 0.08, 0]}
         >
-          <meshStandardMaterial color="#272B33" metalness={0.86} roughness={0.28} />
+          <meshStandardMaterial color="#4B5563" metalness={0.86} roughness={0.24} />
         </mesh>
       </group>
 
@@ -240,14 +241,14 @@ function RoofAssembly({
             {[-0.78, -0.26, 0.26, 0.78].map((z, idx) => (
               <mesh key={idx} castShadow position={[0, 0, z]}>
                 <boxGeometry args={[SLAB_W - 0.06, 0.038, 0.055]} />
-                <meshStandardMaterial color="#8A94A3" metalness={0.85} roughness={0.34} />
+                <meshStandardMaterial color="#A8B3C2" metalness={0.85} roughness={0.3} />
               </mesh>
             ))}
             {/* Vertical dark glulam counter-battens */}
             {rafterXPositions.map((x, idx) => (
               <mesh key={idx} castShadow position={[x, -0.028, 0]}>
                 <boxGeometry args={[0.06, 0.042, SLOPE_LEN - 0.06]} />
-                <meshStandardMaterial color="#4B3B2E" roughness={0.82} metalness={0.05} />
+                <meshStandardMaterial color="#6A5340" roughness={0.78} metalness={0.05} />
               </mesh>
             ))}
           </group>
@@ -268,9 +269,9 @@ function RoofAssembly({
               map={textures.membrane.map}
               bumpMap={textures.membrane.bumpMap}
               bumpScale={0.008}
-              roughness={0.86}
-              metalness={0.12}
-              color="#1A2029"
+              roughness={0.78}
+              metalness={0.16}
+              color="#2A3442"
             />
           </mesh>
         ))}
@@ -291,9 +292,9 @@ function RoofAssembly({
               map={textures.insulation.map}
               bumpMap={textures.insulation.bumpMap}
               bumpScale={0.01}
-              roughness={0.78}
-              metalness={0.18}
-              color="#B8986E"
+              roughness={0.72}
+              metalness={0.22}
+              color="#CAA97E"
             />
           </mesh>
         ))}
@@ -314,21 +315,21 @@ function RoofAssembly({
                 map={textures.timber.map}
                 bumpMap={textures.timber.bumpMap}
                 bumpScale={0.014}
-                roughness={0.76}
-                color="#413328"
+                roughness={0.74}
+                color="#5A4636"
               />
             </mesh>
             {/* Engineered rafters */}
             {rafterXPositions.map((x, idx) => (
               <mesh key={idx} castShadow position={[x, -0.09, 0]}>
                 <boxGeometry args={[0.09, 0.2, SLOPE_LEN - 0.04]} />
-                <meshStandardMaterial color="#2C241E" roughness={0.82} metalness={0.08} />
+                <meshStandardMaterial color="#3E3229" roughness={0.78} metalness={0.08} />
               </mesh>
             ))}
             {/* Steel fascia beam */}
             <mesh position={[0, -0.06, side * (SLOPE_LEN / 2)]}>
               <boxGeometry args={[SLAB_W + 0.04, 0.22, 0.055]} />
-              <meshStandardMaterial color="#181A1F" metalness={0.75} roughness={0.35} />
+              <meshStandardMaterial color="#2C313C" metalness={0.8} roughness={0.32} />
             </mesh>
           </group>
         ))}
@@ -336,13 +337,13 @@ function RoofAssembly({
         {rafterXPositions.map((x, idx) => (
           <mesh key={idx} position={[x, -0.68, 0]} castShadow>
             <boxGeometry args={[0.06, 0.08, HALF_D * 2.28]} />
-            <meshStandardMaterial color="#1F2229" metalness={0.85} roughness={0.32} />
+            <meshStandardMaterial color="#313743" metalness={0.85} roughness={0.3} />
           </mesh>
         ))}
         {/* Steel ridge spine */}
         <mesh position={[0, Math.sin(PITCH) * SLOPE_LEN - 0.62, 0]}>
           <boxGeometry args={[SLAB_W, 0.16, 0.1]} />
-          <meshStandardMaterial color="#20242C" metalness={0.88} roughness={0.28} />
+          <meshStandardMaterial color="#343A46" metalness={0.88} roughness={0.28} />
         </mesh>
       </group>
     </group>
@@ -356,46 +357,50 @@ export function HeroRoofScene({
   isMobile,
   parallaxRef,
 }: HeroRoofSceneProps) {
+  const [containerRef, inView] = useInViewport<HTMLDivElement>('180px 0px');
+
   return (
-    <div className="absolute inset-0 w-full h-full canvas-scroll-safe">
+    <div ref={containerRef} className="absolute inset-0 w-full h-full canvas-scroll-safe">
       <Canvas
         shadows
         dpr={dpr}
-        camera={{ position: isMobile ? [0, 1.8, 9.6] : [-0.6, 1.65, 7.6], fov: isMobile ? 42 : 34, near: 0.1, far: 50 }}
+        frameloop={inView ? 'always' : 'demand'}
+        camera={{ position: isMobile ? [0, 1.8, 10.2] : [-0.6, 1.65, 7.6], fov: isMobile ? 42 : 34, near: 0.1, far: 50 }}
         gl={{
           antialias: true,
           alpha: true,
           powerPreference: 'high-performance',
           toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.08,
+          toneMappingExposure: 1.32,
         }}
         style={{ width: '100%', height: '100%', pointerEvents: 'none' }}
       >
         <color attach="background" args={['#09090B']} />
-        <fog attach="fog" args={['#09090B', 11, 24]} />
+        <fog attach="fog" args={['#09090B', 12, 26]} />
 
         {/* Procedural Studio Environment — zero external HDRI fetches */}
         <Environment resolution={256} frames={1}>
-          <Lightformer form="rect" intensity={2.6} position={[6, 6, 4]} rotation={[0, -Math.PI / 3, 0]} scale={[8, 4, 1]} color="#FDE6C4" />
-          <Lightformer form="rect" intensity={1.8} position={[-6, 4, -4]} rotation={[0, Math.PI / 1.5, 0]} scale={[10, 5, 1]} color="#9CB8DA" />
-          <Lightformer form="ring" intensity={1.2} position={[0, 8, 0]} rotation={[Math.PI / 2, 0, 0]} scale={10} color="#E2E8F0" />
-          <Lightformer form="rect" intensity={3.2} position={[0, -2, -7]} scale={[10, 1.2, 1]} color="#F59E0B" />
+          <Lightformer form="rect" intensity={3.4} position={[6, 6, 4]} rotation={[0, -Math.PI / 3, 0]} scale={[9, 4.5, 1]} color="#FDE6C4" />
+          <Lightformer form="rect" intensity={2.6} position={[-6, 4, -4]} rotation={[0, Math.PI / 1.5, 0]} scale={[10, 5, 1]} color="#B6CCE8" />
+          <Lightformer form="ring" intensity={1.8} position={[0, 8, 0]} rotation={[Math.PI / 2, 0, 0]} scale={11} color="#F1F5F9" />
+          <Lightformer form="rect" intensity={4.0} position={[0, -2, -7]} scale={[10, 1.6, 1]} color="#F59E0B" />
         </Environment>
 
         {/* Studio Rim & Key Lighting */}
-        <ambientLight intensity={0.22} color="#C7D2E0" />
+        <ambientLight intensity={0.45} color="#CBD5E1" />
         <directionalLight
           position={[6, 8, 5]}
-          intensity={2.4}
+          intensity={3.0}
           color="#FFF3E0"
           castShadow
-          shadow-mapSize={[1024, 1024]}
+          shadow-mapSize={isMobile ? [512, 512] : [1024, 1024]}
           shadow-bias={-0.0004}
         />
-        <directionalLight position={[-6, 3.5, -4]} intensity={1.7} color="#8AB4E8" />
-        <spotLight position={[0, 4.5, -6.5]} intensity={16} angle={0.6} penumbra={0.85} color="#F59E0B" distance={20} />
+        <directionalLight position={[-6, 4, -3]} intensity={2.2} color="#9CC2EE" />
+        <directionalLight position={[0, 2, 7]} intensity={0.95} color="#E2E8F0" />
+        <spotLight position={[0, 4.5, -6.5]} intensity={22} angle={0.65} penumbra={0.85} color="#F59E0B" distance={22} />
 
-        <group position={isMobile ? [-0.25, 0.35, 0] : [1.05, 0, 0]} scale={isMobile ? 0.68 : 0.96}>
+        <group position={isMobile ? [0, 0.92, 0] : [1.05, 0, 0]} scale={isMobile ? 0.62 : 0.96}>
           <RoofAssembly
             exploded={exploded}
             reducedMotion={reducedMotion}
@@ -404,8 +409,8 @@ export function HeroRoofScene({
         </group>
 
         <ContactShadows
-          position={[isMobile ? 0 : 1.1, -2.15, 0]}
-          opacity={0.45}
+          position={[isMobile ? 0 : 1.1, isMobile ? -1.45 : -2.15, 0]}
+          opacity={0.48}
           scale={12}
           blur={2.4}
           far={4.5}

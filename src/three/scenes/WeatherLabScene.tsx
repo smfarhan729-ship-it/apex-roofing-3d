@@ -3,6 +3,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
 import { getProceduralPBR } from '../textures/proceduralMaps';
+import { useInViewport } from '../../hooks/useInViewport';
 import type { WeatherModeId } from '../../data/roofingData';
 
 interface WeatherLabSceneProps {
@@ -360,6 +361,7 @@ function ThermalParticles({ active, count, reducedMotion }: { active: boolean; c
 }
 
 export function WeatherLabScene({ mode, dpr, particleScale, reducedMotion }: WeatherLabSceneProps) {
+  const [containerRef, inView] = useInViewport<HTMLDivElement>('240px 0px');
   const counts = useMemo(
     () => ({
       wind: Math.max(40, Math.round(110 * particleScale)),
@@ -371,33 +373,34 @@ export function WeatherLabScene({ mode, dpr, particleScale, reducedMotion }: Wea
   );
 
   return (
-    <div className="relative w-full h-full canvas-scroll-safe">
+    <div ref={containerRef} className="relative w-full h-full canvas-scroll-safe">
       <Canvas
         shadows
         dpr={dpr}
+        frameloop={inView ? 'always' : 'demand'}
         camera={{ position: [0.4, 1.35, 7.2], fov: 36, near: 0.1, far: 40 }}
         gl={{
           antialias: true,
           powerPreference: 'high-performance',
           toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.06,
+          toneMappingExposure: 1.24,
         }}
         style={{ width: '100%', height: '100%', pointerEvents: 'none' }}
       >
         <color attach="background" args={['#0B0C10']} />
-        <fog attach="fog" args={['#0B0C10', 9, 20]} />
+        <fog attach="fog" args={['#0B0C10', 10, 22]} />
 
         <Environment resolution={128} frames={1}>
-          <Lightformer form="rect" intensity={2.2} position={[5, 6, 4]} scale={[8, 4, 1]} color="#FDE6C4" />
-          <Lightformer form="rect" intensity={1.8} position={[-5, 4, -3]} scale={[8, 4, 1]} color="#94A3B8" />
+          <Lightformer form="rect" intensity={2.8} position={[5, 6, 4]} scale={[8, 4, 1]} color="#FDE6C4" />
+          <Lightformer form="rect" intensity={2.2} position={[-5, 4, -3]} scale={[8, 4, 1]} color="#CBD5E1" />
         </Environment>
 
-        <ambientLight intensity={0.28} color="#CBD5E1" />
-        <directionalLight position={[5, 7, 5]} intensity={2.2} color="#FFF3E0" castShadow />
+        <ambientLight intensity={0.48} color="#CBD5E1" />
+        <directionalLight position={[5, 7, 5]} intensity={2.8} color="#FFF3E0" castShadow />
         <directionalLight
           position={[-5, 3, -4]}
-          intensity={1.5}
-          color={mode === 'rain' ? '#60A5FA' : mode === 'thermal' ? '#F59E0B' : '#94A3B8'}
+          intensity={1.9}
+          color={mode === 'rain' ? '#60A5FA' : mode === 'thermal' ? '#F59E0B' : '#B6CCE8'}
         />
 
         <CutawayRoof mode={mode} />

@@ -30,10 +30,12 @@ export function VisualizerSection({ profile }: VisualizerSectionProps) {
     return <Moon className="w-3.5 h-3.5" strokeWidth={1.5} />;
   };
 
+  const showTouchToggle = profile.isTouch || profile.isMobile;
+
   return (
     <section
       id="visualizer"
-      className="relative w-full bg-[#09090B] border-t border-[#F8FAFC]/[0.08] py-20 lg:py-28"
+      className="relative w-full scroll-mt-[72px] bg-[#09090B] border-t border-[#F8FAFC]/[0.08] py-20 lg:py-28"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Header */}
@@ -57,7 +59,7 @@ export function VisualizerSection({ profile }: VisualizerSectionProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#F8FAFC]/12 bg-[#141418]">
           {/* 3D WebGL Viewport */}
           <div
-            data-cursor={!profile.isTouch || orbitUnlocked ? 'ORBIT' : undefined}
+            data-cursor={!showTouchToggle || orbitUnlocked ? 'ORBIT' : undefined}
             className="relative lg:col-span-8 h-[420px] sm:h-[520px] lg:h-[640px] bg-[#0B0C10] border-b lg:border-b-0 lg:border-r border-[#F8FAFC]/12 overflow-hidden"
           >
             <WebGLErrorBoundary label="Interactive 3D Roof Configurator">
@@ -68,7 +70,7 @@ export function VisualizerSection({ profile }: VisualizerSectionProps) {
                 dpr={profile.dpr}
                 reducedMotion={profile.reducedMotion}
                 orbitInteractive={orbitUnlocked}
-                isTouch={profile.isTouch}
+                isTouch={showTouchToggle}
               />
             </WebGLErrorBoundary>
 
@@ -81,8 +83,9 @@ export function VisualizerSection({ profile }: VisualizerSectionProps) {
             </div>
 
             {/* Mobile Scroll-Safe Orbit Toggle */}
-            {profile.isTouch && (
+            {showTouchToggle && (
               <button
+                id="btn-mobile-orbit-toggle"
                 type="button"
                 onClick={() => setOrbitUnlocked((v) => !v)}
                 className={`absolute bottom-4 right-4 z-20 inline-flex items-center gap-2 px-3.5 py-2.5 font-mono-tech text-[10px] uppercase tracking-[0.16em] border backdrop-blur-md transition-colors ${
@@ -106,7 +109,7 @@ export function VisualizerSection({ profile }: VisualizerSectionProps) {
             )}
 
             {/* Desktop subtle drag hint */}
-            {!profile.isTouch && (
+            {!showTouchToggle && (
               <div className="pointer-events-none absolute bottom-4 left-4 font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#94A3B8]/80 bg-[#09090B]/60 px-2.5 py-1.5 backdrop-blur-sm">
                 Drag to orbit · Scroll to zoom
               </div>

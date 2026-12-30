@@ -47,7 +47,7 @@ export function ProjectModal({
         </button>
 
         {/* Hero Image */}
-        <div className="relative h-64 sm:h-80 lg:h-[380px] w-full overflow-hidden border-b border-[#F8FAFC]/10">
+        <div className="relative h-52 sm:h-64 lg:h-[290px] w-full overflow-hidden border-b border-[#F8FAFC]/10">
           <img
             src={project.image}
             alt={project.title}
@@ -57,13 +57,13 @@ export function ProjectModal({
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-[#141418] via-[#141418]/25 to-transparent"
           />
-          <div className="absolute bottom-6 left-6 right-6">
+          <div className="absolute bottom-5 left-6 right-6">
             <div className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#F59E0B]">
               Case Dossier {project.index} · {project.year}
             </div>
             <h2
               id="case-study-modal-title"
-              className="mt-1.5 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F8FAFC]"
+              className="mt-1 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#F8FAFC]"
             >
               {project.title}
             </h2>
@@ -102,34 +102,34 @@ export function ProjectModal({
         </div>
 
         {/* Body Content */}
-        <div className="p-6 sm:p-8 lg:p-10 space-y-8">
-          <p className="text-base sm:text-lg font-light leading-relaxed text-[#E2E8F0]">
+        <div className="p-6 sm:p-7 space-y-5">
+          <p className="text-[15px] sm:text-base font-light leading-relaxed text-[#E2E8F0]">
             {project.summary}
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-[#F8FAFC]/10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-[#F8FAFC]/10">
             <div>
-              <h3 className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#F59E0B] mb-2">
+              <h3 className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#F59E0B] mb-1.5">
                 Environmental Challenge
               </h3>
-              <p className="text-[14px] leading-relaxed text-[#94A3B8]">{project.challenge}</p>
+              <p className="text-[13.5px] leading-relaxed text-[#94A3B8]">{project.challenge}</p>
             </div>
             <div>
-              <h3 className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#F59E0B] mb-2">
+              <h3 className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#F59E0B] mb-1.5">
                 Engineered Solution
               </h3>
-              <p className="text-[14px] leading-relaxed text-[#94A3B8]">{project.solution}</p>
+              <p className="text-[13.5px] leading-relaxed text-[#94A3B8]">{project.solution}</p>
             </div>
           </div>
 
-          <blockquote className="border-l-2 border-[#F59E0B] pl-5 py-1 bg-[#09090B]/40">
-            <p className="text-[15px] italic text-[#F8FAFC]">“{project.quote}”</p>
-            <footer className="mt-2 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#94A3B8]">
+          <blockquote className="border-l-2 border-[#F59E0B] pl-4 py-1 bg-[#09090B]/40">
+            <p className="text-[14px] italic text-[#F8FAFC]">“{project.quote}”</p>
+            <footer className="mt-1.5 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#94A3B8]">
               {project.quoteAuthor} — {project.quoteRole}
             </footer>
           </blockquote>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#F8FAFC]/10">
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#F8FAFC]/10">
             <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#94A3B8]">
               Specified Envelope: <span className="text-[#F8FAFC]">{project.system}</span>
             </div>

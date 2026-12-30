@@ -75,7 +75,7 @@ export function FooterSection({
   return (
     <footer
       id="contact"
-      className="relative w-full bg-[#09090B] border-t border-[#F8FAFC]/[0.08] pt-20 lg:pt-28 pb-12 overflow-x-clip"
+      className="relative w-full scroll-mt-[72px] bg-[#09090B] border-t border-[#F8FAFC]/[0.08] pt-20 lg:pt-28 pb-12 overflow-x-clip"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">

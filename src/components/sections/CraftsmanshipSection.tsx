@@ -218,7 +218,7 @@ export function CraftsmanshipSection({ profile }: CraftsmanshipSectionProps) {
     <section
       id="craftsmanship"
       ref={sectionRef}
-      className="relative w-full min-h-[100svh] bg-[#09090B] border-t border-[#F8FAFC]/[0.08] py-20 lg:py-24 flex flex-col justify-center overflow-x-clip"
+      className="relative w-full scroll-mt-[72px] min-h-[100svh] bg-[#09090B] border-t border-[#F8FAFC]/[0.08] py-20 lg:py-24 flex flex-col justify-center overflow-x-clip"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Section Header */}

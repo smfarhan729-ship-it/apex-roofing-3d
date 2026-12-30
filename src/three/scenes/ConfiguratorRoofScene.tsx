@@ -3,6 +3,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { ContactShadows, Environment, Lightformer, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import { getProceduralPBR } from '../textures/proceduralMaps';
+import { useInViewport } from '../../hooks/useInViewport';
 import {
   createBarrelTileGeometry,
   createGableTriangleGeometry,
@@ -480,21 +481,24 @@ export function ConfiguratorRoofScene({
   isTouch,
 }: ConfiguratorRoofSceneProps) {
   const soffitMatRef = useRef<THREE.MeshStandardMaterial | null>(null);
+  const [containerRef, inView] = useInViewport<HTMLDivElement>('240px 0px');
   const canOrbit = !isTouch || orbitInteractive;
 
   return (
     <div
+      ref={containerRef}
       className={`relative w-full h-full ${canOrbit ? 'canvas-orbit-active' : 'canvas-scroll-safe'}`}
     >
       <Canvas
         shadows
         dpr={dpr}
+        frameloop={inView ? 'always' : 'demand'}
         camera={{ position: [5.4, 3.1, 6.2], fov: 35, near: 0.1, far: 60 }}
         gl={{
           antialias: true,
           powerPreference: 'high-performance',
           toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.05,
+          toneMappingExposure: 1.28,
         }}
         style={{
           width: '100%',
@@ -505,9 +509,9 @@ export function ConfiguratorRoofScene({
         <DynamicLighting lighting={lighting} soffitMatRef={soffitMatRef} />
 
         <Environment resolution={256} frames={1}>
-          <Lightformer form="rect" intensity={2.4} position={[7, 5, 5]} rotation={[0, -Math.PI / 3, 0]} scale={[9, 4, 1]} color="#FFE2B8" />
-          <Lightformer form="rect" intensity={1.7} position={[-7, 5, -4]} rotation={[0, Math.PI / 1.4, 0]} scale={[9, 5, 1]} color="#8FAFD6" />
-          <Lightformer form="ring" intensity={1.0} position={[0, 9, 0]} rotation={[Math.PI / 2, 0, 0]} scale={10} color="#E2E8F0" />
+          <Lightformer form="rect" intensity={3.2} position={[7, 5, 5]} rotation={[0, -Math.PI / 3, 0]} scale={[9, 4.5, 1]} color="#FFE2B8" />
+          <Lightformer form="rect" intensity={2.4} position={[-7, 5, -4]} rotation={[0, Math.PI / 1.4, 0]} scale={[9, 5, 1]} color="#A8C4E6" />
+          <Lightformer form="ring" intensity={1.6} position={[0, 9, 0]} rotation={[Math.PI / 2, 0, 0]} scale={10} color="#F1F5F9" />
         </Environment>
 
         <ArchitecturalPavilion

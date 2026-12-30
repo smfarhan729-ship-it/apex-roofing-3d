@@ -74,16 +74,16 @@ export function HeroSection({ profile, onScrollDown }: HeroSectionProps) {
       {/* Subtle vignette gradients for razor-sharp typographic legibility */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09090B]/90 via-[#09090B]/45 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09090B]/92 via-[#09090B]/50 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B] via-transparent to-[#09090B]/55"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/20 to-[#09090B]/55"
       />
 
       {/* Top Engineering Telemetry Line */}
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-8 sm:pt-12 flex items-start justify-between">
-        <div className="hero-fade hero-reveal font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#94A3B8]">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-6 sm:pt-12 flex items-start justify-between">
+        <div className="hero-fade hero-reveal font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#94A3B8]">
           <span className="text-[#F59E0B] mr-2">//</span>
           Architectural Roofing Engineering
         </div>
@@ -94,9 +94,9 @@ export function HeroSection({ profile, onScrollDown }: HeroSectionProps) {
       </div>
 
       {/* Main Kinetic Display Headline & Controls */}
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 my-auto py-10 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
-        <div className="max-w-3xl">
-          <h1 className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.9] text-[#F8FAFC] text-[clamp(2.8rem,7.8vw,6.8rem)]">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 my-auto py-8 sm:py-10 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+        <div className="max-w-3xl min-w-0 w-full">
+          <h1 className="font-display font-extrabold uppercase tracking-[-0.03em] leading-[0.94] text-[#F8FAFC] text-[clamp(1.78rem,6.9vw,6.2rem)]">
             <span className="block overflow-hidden">
               <span className="hero-line-inner hero-reveal block">The Apex</span>
             </span>

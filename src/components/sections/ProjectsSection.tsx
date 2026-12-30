@@ -111,7 +111,7 @@ export function ProjectsSection({ profile, onSelectProject }: ProjectsSectionPro
   return (
     <section
       id="projects"
-      className="relative w-full bg-[#09090B] border-t border-[#F8FAFC]/[0.08] py-20 lg:py-28"
+      className="relative w-full scroll-mt-[72px] bg-[#09090B] border-t border-[#F8FAFC]/[0.08] py-20 lg:py-28"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Header */}
