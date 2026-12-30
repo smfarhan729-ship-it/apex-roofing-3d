@@ -22,10 +22,10 @@ export function ScrollProgress({ progress, activeIndex, total }: ScrollProgressP
         />
       </div>
 
-      {/* Desktop right-edge architectural section readout */}
+      {/* Ultra-wide right-edge architectural section readout */}
       <div
         aria-hidden="true"
-        className="hidden xl:flex fixed right-6 bottom-8 z-[60] flex-col items-end gap-2 pointer-events-none font-mono-tech text-[10px] tracking-[0.22em] text-[#94A3B8]/80"
+        className="hidden 2xl:flex fixed right-5 bottom-8 z-[60] flex-col items-end gap-2 pointer-events-none font-mono-tech text-[10px] tracking-[0.22em] text-[#94A3B8]/80"
       >
         <span className="text-[#F8FAFC]">
           {idx}

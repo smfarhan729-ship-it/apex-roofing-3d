@@ -386,11 +386,11 @@ function ArchitecturalPavilion({
       {/* Warm Recessed Architectural Glazing Strip */}
       <mesh position={[0, -HOUSE_HEIGHT * 0.56, HALF_SPAN - 0.05]}>
         <boxGeometry args={[ROOF_WIDTH - 0.95, HOUSE_HEIGHT * 0.62, 0.04]} />
-        <meshStandardMaterial color="#201A14" emissive="#F59E0B" emissiveIntensity={0.28} roughness={0.18} metalness={0.65} />
+        <meshStandardMaterial color="#1A1510" emissive="#D97706" emissiveIntensity={0.22} roughness={0.14} metalness={0.72} />
       </mesh>
       <mesh position={[0, -HOUSE_HEIGHT * 0.56, -(HALF_SPAN - 0.05)]}>
         <boxGeometry args={[ROOF_WIDTH - 0.95, HOUSE_HEIGHT * 0.62, 0.04]} />
-        <meshStandardMaterial color="#201A14" emissive="#F59E0B" emissiveIntensity={0.2} roughness={0.18} metalness={0.65} />
+        <meshStandardMaterial color="#1A1510" emissive="#D97706" emissiveIntensity={0.16} roughness={0.14} metalness={0.72} />
       </mesh>
 
       {/* Dynamic Gable End Triangular Walls */}
@@ -493,7 +493,7 @@ export function ConfiguratorRoofScene({
         shadows
         dpr={dpr}
         frameloop={inView ? 'always' : 'demand'}
-        camera={{ position: [5.4, 3.1, 6.2], fov: 35, near: 0.1, far: 60 }}
+        camera={{ position: [5.9, 3.3, 6.8], fov: 35, near: 0.1, far: 60 }}
         gl={{
           antialias: true,
           powerPreference: 'high-performance',

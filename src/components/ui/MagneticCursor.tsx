@@ -43,6 +43,14 @@ export function MagneticCursor({ enabled }: MagneticCursorProps) {
     };
 
     const onLeave = () => setVisible(false);
+    const onClick = () => {
+      window.setTimeout(() => {
+        const el = document.elementFromPoint(pos.current.x, pos.current.y) as HTMLElement | null;
+        const target = el?.closest?.('[data-cursor]') as HTMLElement | null;
+        setLabel(target ? target.getAttribute('data-cursor') || null : null);
+        setHovering(Boolean(target || el?.closest?.('a, button, input, select, textarea, [role="button"]')));
+      }, 40);
+    };
 
     const tick = () => {
       pos.current.rx += (pos.current.x - pos.current.rx) * 0.16;
@@ -58,12 +66,14 @@ export function MagneticCursor({ enabled }: MagneticCursorProps) {
     };
 
     window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('click', onClick, { passive: true });
     document.addEventListener('mouseleave', onLeave);
     rafId = requestAnimationFrame(tick);
 
     return () => {
       document.body.classList.remove('has-custom-cursor');
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('click', onClick);
       document.removeEventListener('mouseleave', onLeave);
       cancelAnimationFrame(rafId);
     };
