@@ -5,24 +5,24 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ExperienceCanvas } from './three/scene/ExperienceCanvas';
 import { Preloader } from './components/Preloader';
 import { CinemaHUD } from './components/CinemaHUD';
-import { ForgeControls } from './components/ForgeControls';
-import { StormControls } from './components/StormControls';
 import { ProjectDrawer } from './components/ProjectDrawer';
 import { FinaleDock } from './components/FinaleDock';
 import { WebGLErrorBoundary } from './components/ui/WebGLErrorBoundary';
 import { useDeviceProfile } from './hooks/useDeviceProfile';
 import { useSoundEngine } from './audio/useSoundEngine';
 import { experienceState } from './state/experienceStore';
+import type { SkyMode } from './three/scene/ArchVizEnvironment';
 import {
   ACTS,
-  type ForgeMaterialId,
-  type OrbitProject,
-  type StormModeId,
+  type EstateCaseStudy,
+  type RoofMaterialId,
+  type TimeOfDayId,
+  type WeatherModeId,
 } from './data/apexData';
 
 gsap.registerPlugin(ScrollTrigger);
 
-function getActFromProgress(p: number): number {
+function getActIndex(p: number): number {
   for (let i = ACTS.length - 1; i >= 0; i--) {
     if (p >= ACTS[i].range[0]) return i;
   }
@@ -33,21 +33,19 @@ export default function App() {
   const profile = useDeviceProfile();
   const scrollTrackRef = useRef<HTMLDivElement>(null);
   const lenisRef = useRef<Lenis | null>(null);
-  const lastActRef = useRef(0);
 
   const [entered, setEntered] = useState(false);
   const [preloaderMounted, setPreloaderMounted] = useState(true);
   const [sfxEnabled, setSfxEnabled] = useState(true);
-  const [hudProgress, setHudProgress] = useState(0);
+  const [progress, setProgress] = useState(0);
   const [actIndex, setActIndex] = useState(0);
-  const [materialId, setMaterialId] = useState<ForgeMaterialId>('obsidian');
-  const [stormMode, setStormMode] = useState<StormModeId>('hurricane');
-  const [selectedProject, setSelectedProject] = useState<OrbitProject | null>(null);
+  const [material, setMaterial] = useState<RoofMaterialId>('slate');
+  const [timeOfDay, setTimeOfDay] = useState<TimeOfDayId>('golden');
+  const [weatherMode, setWeatherMode] = useState<WeatherModeId>('rain');
+  const [selectedProject, setSelectedProject] = useState<EstateCaseStudy | null>(null);
 
-  const { unlock, playMaterialSwap, playMagneticThud, playStormSwitch } =
-    useSoundEngine(sfxEnabled);
+  const { unlock, playClick } = useSoundEngine(sfxEnabled);
 
-  // Sync pointer coords for subtle 3D camera parallax
   useEffect(() => {
     const onPointer = (e: PointerEvent) => {
       if (e.pointerType === 'touch') return;
@@ -58,10 +56,9 @@ export default function App() {
     return () => window.removeEventListener('pointermove', onPointer);
   }, []);
 
-  // Initialize Lenis + GSAP ScrollTrigger scrub rail
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.25,
+      duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       touchMultiplier: 1.5,
@@ -74,9 +71,7 @@ export default function App() {
       experienceState.scrollVelocity = e.velocity;
     });
 
-    const onTick = (time: number) => {
-      lenis.raf(time * 1000);
-    };
+    const onTick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
 
@@ -90,26 +85,18 @@ export default function App() {
       },
     });
 
-    // Low-frequency HUD sync (updates React only smoothly, never blocking 60fps WebGL)
     let rafId = 0;
-    let lastHud = 0;
-    const syncHud = (now: number) => {
-      if (now - lastHud > 45) {
-        lastHud = now;
+    let lastUpdate = 0;
+    const sync = (now: number) => {
+      if (now - lastUpdate > 45) {
+        lastUpdate = now;
         const p = experienceState.smoothProgress;
-        const nextAct = getActFromProgress(p);
-        setHudProgress(p);
-        setActIndex(nextAct);
-
-        // Deep magnetic thud upon entering Act 6 Reassembly!
-        if (nextAct === 5 && lastActRef.current !== 5 && experienceState.entered) {
-          playMagneticThud(1.1);
-        }
-        lastActRef.current = nextAct;
+        setProgress(p);
+        setActIndex(getActIndex(p));
       }
-      rafId = requestAnimationFrame(syncHud);
+      rafId = requestAnimationFrame(sync);
     };
-    rafId = requestAnimationFrame(syncHud);
+    rafId = requestAnimationFrame(sync);
 
     return () => {
       cancelAnimationFrame(rafId);
@@ -118,137 +105,146 @@ export default function App() {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, [playMagneticThud]);
+  }, []);
 
   const handleEnter = useCallback(() => {
     unlock();
+    playClick();
     experienceState.entered = true;
-    experienceState.enterBoost = 1.0;
     setEntered(true);
-    playMagneticThud(0.8);
-    window.setTimeout(() => setPreloaderMounted(false), 760);
-  }, [unlock, playMagneticThud]);
+    window.setTimeout(() => setPreloaderMounted(false), 740);
+  }, [unlock, playClick]);
 
   const handleToggleSfx = useCallback(() => {
     unlock();
+    playClick();
     setSfxEnabled((v) => !v);
-  }, [unlock]);
+  }, [unlock, playClick]);
 
-  const handleJumpToAct = useCallback((targetProgress: number) => {
+  const handleJumpToAct = useCallback((target: number) => {
+    playClick();
     setSelectedProject(null);
-    experienceState.selectedProjectId = null;
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const y = targetProgress * maxScroll;
-    experienceState.scrollProgress = targetProgress;
+    const y = target * maxScroll;
+    experienceState.scrollProgress = target;
     if (lenisRef.current) {
       lenisRef.current.start();
       lenisRef.current.scrollTo(y, { duration: 1.2, force: true });
     } else {
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
-  }, []);
+  }, [playClick]);
 
   const handleSelectMaterial = useCallback(
-    (id: ForgeMaterialId, freq: number) => {
+    (id: RoofMaterialId) => {
       unlock();
-      setMaterialId(id);
+      playClick();
+      setMaterial(id);
       experienceState.materialId = id;
-      playMaterialSwap(freq);
     },
-    [unlock, playMaterialSwap]
+    [unlock, playClick]
   );
 
-  const handleSelectStorm = useCallback(
-    (id: StormModeId) => {
+  const handleSelectTime = useCallback(
+    (id: TimeOfDayId) => {
       unlock();
-      setStormMode(id);
-      experienceState.stormMode = id;
-      playStormSwitch();
+      playClick();
+      setTimeOfDay(id);
+      experienceState.timeOfDay = id;
     },
-    [unlock, playStormSwitch]
+    [unlock, playClick]
+  );
+
+  const handleSelectWeather = useCallback(
+    (id: WeatherModeId) => {
+      unlock();
+      playClick();
+      setWeatherMode(id);
+      experienceState.weatherMode = id;
+    },
+    [unlock, playClick]
   );
 
   const handleSelectProject = useCallback(
-    (project: OrbitProject) => {
+    (p: EstateCaseStudy) => {
       unlock();
-      setSelectedProject(project);
-      experienceState.selectedProjectId = project.id;
-      playMagneticThud(0.55);
-      // If user clicked a sculpture pill while outside Act 5, gently frame Act 5
-      if (experienceState.scrollProgress < 0.7 || experienceState.scrollProgress > 0.88) {
-        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        lenisRef.current?.scrollTo(0.79 * maxScroll, { duration: 1.1 });
-      }
+      playClick();
+      setSelectedProject(p);
     },
-    [unlock, playMagneticThud]
+    [unlock, playClick]
   );
 
-  const handleCloseDrawer = useCallback(() => {
-    setSelectedProject(null);
-    experienceState.selectedProjectId = null;
-    lenisRef.current?.start();
-  }, []);
+  // Derive active physical sky mode from current Act & user controls
+  const skyMode: SkyMode =
+    actIndex === 5
+      ? 'twilight'
+      : actIndex === 3
+        ? weatherMode === 'clear'
+          ? 'noon'
+          : 'storm'
+        : actIndex === 2
+          ? timeOfDay
+          : 'golden';
+
+  const isDarkBackdrop = skyMode === 'dusk' || skyMode === 'twilight' || skyMode === 'storm';
 
   return (
-    <div className="relative bg-[#050507] text-[#F8FAFC] scroll-rail">
-      {/* SINGLE PERSISTENT FULL-SCREEN 3D WEBGL CANVAS */}
-      <WebGLErrorBoundary label="APEX 3D Cinema Viewport">
+    <div className="relative bg-[#141414] scroll-rail">
+      {/* Persistent Full-Screen Photorealistic ArchViz 3D Canvas */}
+      <WebGLErrorBoundary label="APEX Architectural Estate Viewport">
         <ExperienceCanvas
           profile={profile}
-          onSelectProject={handleSelectProject}
+          material={material}
+          skyMode={skyMode}
         />
       </WebGLErrorBoundary>
 
-      {/* FLOATING EDITORIAL CINEMA HUD */}
+      {/* Luxury Editorial Frosted-Glass HUD */}
       <CinemaHUD
-        progress={hudProgress}
-        actIndex={actIndex}
-        sfxEnabled={sfxEnabled}
         entered={entered}
+        progress={progress}
+        actIndex={actIndex}
+        isDarkBackdrop={isDarkBackdrop}
+        sfxEnabled={sfxEnabled}
+        material={material}
+        timeOfDay={timeOfDay}
+        weatherMode={weatherMode}
+        selectedProject={selectedProject}
         onToggleSfx={handleToggleSfx}
         onJumpToAct={handleJumpToAct}
+        onSelectMaterial={handleSelectMaterial}
+        onSelectTime={handleSelectTime}
+        onSelectWeather={handleSelectWeather}
         onSelectProject={handleSelectProject}
-        selectedProjectId={selectedProject?.id ?? null}
       />
 
-      {/* ACT 3: LIQUID MATERIAL FORGE SELECTOR */}
-      <ForgeControls
-        visible={entered && actIndex === 2}
-        activeMaterial={materialId}
-        onSelect={handleSelectMaterial}
-      />
-
-      {/* ACT 4: 3D STORM ARENA CONTROLS */}
-      <StormControls
-        visible={entered && actIndex === 3}
-        activeMode={stormMode}
-        onSelect={handleSelectStorm}
-      />
-
-      {/* ACT 5: GLASSMORPHIC CASE-STUDY DRAWER */}
+      {/* Act 5 Estate Case-Study Detail Drawer */}
       <ProjectDrawer
         project={selectedProject}
-        onClose={handleCloseDrawer}
-        onJumpToFinale={() => handleJumpToAct(0.96)}
+        onClose={() => {
+          setSelectedProject(null);
+          lenisRef.current?.start();
+        }}
+        onJumpToConsultation={() => handleJumpToAct(0.95)}
       />
 
-      {/* ACT 6: MAGNETIC-LOCK CONSULTATION DOCK */}
+      {/* Act 6 Twilight Consultation & Free Estimate Dock */}
       <FinaleDock
         visible={entered && actIndex === 5 && !selectedProject}
-        onFieldLock={() => {
+        onClickSound={() => {
           unlock();
-          playMagneticThud(0.42);
+          playClick();
         }}
       />
 
-      {/* VIRTUAL 650VH SCROLL RAIL (pointer-events: none so 3D sculpture clicks pass cleanly through!) */}
+      {/* Virtual 620vh Drone Scroll Rail */}
       <main
         ref={scrollTrackRef}
-        aria-label="6-Act 3D Scroll Journey"
-        className="relative z-10 h-[650vh] w-full pointer-events-none scroll-rail"
+        aria-label="6-Act Luxury Estate Drone Tour"
+        className="relative z-10 h-[620vh] w-full pointer-events-none scroll-rail"
       />
 
-      {/* OBSIDIAN 3D WIREFRAME PRELOADER */}
+      {/* Minimal Luxury Architectural Preloader */}
       {preloaderMounted && <Preloader onEnter={handleEnter} />}
     </div>
   );

@@ -1,23 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #050507;
-  --color-titanium: #111115;
-  --color-editorial: #F8FAFC;
-  --color-amber-electric: #F59E0B;
-  --color-muted: #94A3B8;
-  --color-subtle: #64748B;
+  --color-alabaster: #FAF9F6;
+  --color-charcoal: #141414;
+  --color-bronze: #C89B3C;
+  --color-bronze-dark: #A67E2B;
+  --color-stone-muted: #5F5A52;
+  --color-linen: #EFECE6;
 
-  --font-display: "Syne", sans-serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 @layer base {
   html,
   body {
-    background-color: #050507;
-    color: #F8FAFC;
+    background-color: #141414;
+    color: #141414;
     font-family: var(--font-sans);
     overflow-x: clip;
     overscroll-behavior-y: none;
@@ -26,68 +25,70 @@
   }
 
   ::selection {
-    background-color: #F59E0B;
-    color: #050507;
+    background-color: #C89B3C;
+    color: #FAF9F6;
   }
 
-  /* Ultra-minimal cinema scrollbar */
   ::-webkit-scrollbar {
-    width: 3px;
+    width: 4px;
   }
   ::-webkit-scrollbar-track {
-    background: #050507;
+    background: rgba(20, 20, 20, 0.08);
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(245, 158, 11, 0.55);
+    background: #C89B3C;
   }
 }
 
-.font-display {
-  font-family: var(--font-display);
+.font-editorial {
+  font-family: var(--font-serif);
 }
 
-.font-mono-tech {
-  font-family: var(--font-mono);
+.font-ui {
+  font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 
-/* Guarantee silky vertical touch scrolling across the full-viewport canvas rail */
-.scroll-rail {
-  touch-action: pan-y;
+.scroll-rail,
+canvas {
+  touch-action: pan-y !important;
 }
 
-.hud-glass {
-  background: rgba(10, 10, 14, 0.68);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(248, 250, 252, 0.12);
+/* Luxury frosted glass card — light daylight mode */
+.glass-light {
+  background: rgba(250, 249, 246, 0.8);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(20, 20, 20, 0.1);
+  box-shadow: 0 20px 50px rgba(20, 20, 20, 0.12);
 }
 
-.hud-amber-glow {
-  box-shadow: 0 0 28px rgba(245, 158, 11, 0.22);
+/* Luxury frosted glass card — warm charcoal twilight / storm mode */
+.glass-dark {
+  background: rgba(20, 20, 20, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(250, 249, 246, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
 }
 
-/* Subtle cinema scanline vignette overlay */
-.cinema-vignette {
-  background: radial-gradient(circle at 50% 50%, transparent 45%, rgba(5, 5, 7, 0.72) 100%);
-}
-
-@keyframes subtlePulse {
+@keyframes gentleDrift {
   0%, 100% {
-    opacity: 0.45;
+    transform: translateY(0px);
+    opacity: 0.75;
   }
   50% {
+    transform: translateY(5px);
     opacity: 1;
   }
 }
 
-.animate-pulse-subtle {
-  animation: subtlePulse 2.4s ease-in-out infinite;
+.animate-gentle-drift {
+  animation: gentleDrift 2.6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-pulse-subtle {
+  .animate-gentle-drift {
     animation: none;
-    opacity: 0.85;
   }
 }

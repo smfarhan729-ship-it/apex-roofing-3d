@@ -1,30 +1,20 @@
-# APEX ROOFING — 6-Act Cinematic 3D Experience
+# APEX ROOFING — Sunlit ArchViz 3D Experience
 
-A persistent, scroll-driven full-screen WebGL cinema experience built with **Vite**, **React**, **Tailwind CSS v4**, **Three.js** (`@react-three/fiber`, `@react-three/drei`, `@react-three/postprocessing`), **Custom GLSL Shaders**, **GSAP ScrollTrigger**, **Lenis**, and a zero-asset **Web Audio API** procedural sound engine.
+A photorealistic, golden-hour **architectural visualization (ArchViz)** drone tour built with **Vite**, **React**, **Tailwind CSS v4**, **Three.js** (`@react-three/fiber`, `@react-three/drei`), **GSAP ScrollTrigger**, **Lenis**, and a subtle ambient **Web Audio API** soundscape.
 
-## Architecture
+## Highlights
 
-- **Single Persistent `<Canvas>`** (`position: fixed; inset: 0; z-index: 0`) with `Bloom`, `Vignette`, and `Noise` postprocessing.
-- **Continuous 6-Act Catmull-Rom Camera Rail** driven by `Lenis` + `GSAP ScrollTrigger` (`scrub: 1.2`) over a `650vh` `touch-action: pan-y` scroll rail.
-- **Procedural 3D & Shaders Only** — zero external 3D models, HDRIs, or audio files.
-
-## The 6 Acts
-
-1. **Act 01 — The Descent (`0–16%`)**: Storm cloud atmospheric entry with amber lightning flashes and kinetic split typography (`BEYOND SHELTER / APEX ENGINEERING`).
-2. **Act 02 — Laser X-Ray Explosion (`16–34%`)**: 180° orbit with custom GLSL amber laser-scan plane exploding the monolith into 5 suspended engineering layers.
-3. **Act 03 — Liquid Material Forge (`34–52%`)**: Custom GLSL radial ripple wave shader morphing between **Obsidian Slate**, **Molten Copper**, **Brushed Titanium**, and **Solar Glass**.
-4. **Act 04 — 3D Storm Arena (`52–70%`)**: Instanced rain streaks, glowing aerodynamic wind ribbons, bouncing Class-4 hailstones, and reflected solar IR rays with toggleable modes.
-5. **Act 05 — Zero-G Architectural Orbit (`70–88%`)**: 4 miniature procedural 3D roof sculptures orbiting on a helical spiral; clicking zooms in and opens the glassmorphic case-study HUD drawer.
-6. **Act 06 — Reassembly & Horizon Finale (`88–100%`)**: Magnetic reassembly under golden-hour rim lighting paired with a floating magnetic-lock consultation dock.
-
-## Procedural Web Audio SFX (`useSoundEngine`)
-
-Synthesized purely via the native `AudioContext` (unlocked cleanly via **`ENTER EXPERIENCE`** and controlled by the top-right **`SFX: ON / OFF`** toggle):
-- Scroll velocity filtered air whoosh
-- Act 2 laser scan low-frequency hum
-- Act 3 metallic/slate click & harmonic chime per material
-- Act 4 storm arena wind/rain ambience (active only inside Act 4)
-- Act 6 magnetic reassembly & form-lock thuds
+- **Single Persistent Full-Screen `<Canvas>`**: Real physical `<Sky />`, drifting volumetric clouds, horizon haze, soft PCF shadows, and procedural sky-dome reflections.
+- **Complete Modern Luxury Two-Story Estate**: Stucco & stacked-stone walls, vertical cedar timber accents, floor-to-ceiling windows with warm interior glow, double garage, covered front porch, rear terrace, chimney, fascia, gutters, downspouts, mowed grass lawn, limestone driveway, pathway bollards, and sculptural trees.
+- **6-Act Continuous Drone Scroll Journey**:
+  1. **Golden-Hour Approach** — High aerial swoop toward the sunlit estate with editorial serif typography.
+  2. **Realistic Architectural Cutaway** — 5 real roof layers (`Outer Cladding`, `Synthetic Underlayment`, `Ice & Water Shield`, `Plywood Deck`, `Timber Rafters`) lifting cleanly with brushed-bronze leader lines.
+  3. **Live Material & Daylight Studio** — Swap **Architectural Slate**, **Standing-Seam Matte Metal**, **Mediterranean Clay Tile**, and **Designer Charcoal Shingle** (with smooth cascade transition) and toggle **Bright Noon**, **Golden Hour**, and **Evening Dusk**.
+  4. **Real-World Weather Test** — Dynamic overcast transition with slanted rain streaks, roof splash ripples, hailstones, and **Heavy Rain / Hailstorm / Clear Sun** toggles.
+  5. **Craftsmanship & Estate Showcase** — Graceful orbit around the side & rear terrace with frosted-glass case-study cards and detail drawer.
+  6. **Twilight Finale & Consultation** — Blue-hour twilight with glowing interior windows and pathway bollards paired with a refined **Free Estimate** consultation dock.
+- **Ambient Web Audio (`SFX: ON / OFF`)**: Soft outdoor breeze, gentle rain shower in Act 4, and crisp tactile clicks (zero external audio files, zero music).
+- **Vercel Ready**: Includes `.npmrc` with `legacy-peer-deps=true`.
 
 ## Local Development
 
@@ -36,4 +26,4 @@ npm run build
 
 ## License
 
-MIT © APEX Roofing Engineering
+MIT © APEX Roofing
